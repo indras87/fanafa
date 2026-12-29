@@ -636,6 +636,13 @@ const susul = () => {
   for (const i of document.querySelectorAll('img[data-src]')) { i.src = i.dataset.src; i.removeAttribute('data-src'); }
 };
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(susul); addEventListener('scroll', susul, { once: true, passive: true });
+// begitu pengunjung mulai menggulir, sisa foto diunduh di latar, tiga sekaligus, supaya tidak ada kotak kosong saat sampai di sana
+addEventListener('scroll', () => {
+  if (navigator.connection?.saveData) return;              // mode hemat data: tetap hanya saat didekati
+  const antre = [...document.querySelectorAll('img[loading=lazy]')];
+  const jalur = async () => { for (let i; (i = antre.shift());) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }); } };
+  jalur(); jalur(); jalur().then(() => { new Image().src = 'assets/foto/rajut.webp'; });
+}, { once: true, passive: true });
 layout(); addEventListener('resize', layout); if (location.hash) document.fonts.ready.then(() => toPanel(location.hash.slice(1), 'instant')); document.fonts.load('900 1em Anybody').catch(() => {}).then(() => { layout(); html.classList.add('siap'); });
 requestAnimationFrame(frame);
 window.fanafa = { get gx() { return gx; } };               // posisi galeri, dibaca gerak.js
