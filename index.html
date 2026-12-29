@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanafa: jaket dan kaos untuk negeri dua musim</title>
+<meta name="description" content="Fanafa adalah toko fashion ritel yang menjual jaket dan kaos.">
+<meta name="theme-color" content="#42555a">
+<meta property="og:title" content="Fanafa: jaket dan kaos untuk negeri dua musim">
+<meta property="og:url" content="https://indras87.github.io/fanafa/">
+<meta property="og:image" content="https://indras87.github.io/fanafa/assets/foto/jalan.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23a3452a'/%3E%3Cpath d='M15 2h2v28h-2z' fill='%23fff'/%3E%3Cpath d='M12 12h8v8h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/foto/jalan.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/font/anybody.woff2" crossorigin>
+<style>
+@font-face{font-family:"Anybody";src:url(assets/font/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(assets/font/hanken-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --hujan:#42555a; --kemarau:#f5c324; --merah:#a3452a; --kapas:#eef0ec; --tinta:#14201f;
+  --pad:clamp(20px,3vw,56px); --puff:"wdth" 150,"wght" 900; --fg:#fff;
+  --halus:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--hujan);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:450 18px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Anybody","Arial Black",sans-serif;font-weight:800;font-stretch:120%;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:3px}
+.lewati{position:fixed;left:var(--pad);top:-80px;z-index:30;background:#fff;color:var(--tinta);padding:12px 18px}
+.lewati:focus{top:12px}
+
+/* tombol = label tenun di dada jaket */
+.label{display:inline-flex;align-items:center;min-height:52px;padding:0 34px;position:relative;background:var(--lb,#fff);color:var(--lt,var(--tinta));border-radius:3px;font-weight:650;font-size:18px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.label::before,.label::after{content:"";position:absolute;top:9px;bottom:9px;width:2px;background:repeating-linear-gradient(currentColor 0 5px,transparent 5px 9px) 0 0/2px 9px;opacity:.5;animation:jahitTurun 1.6s linear infinite}
+.label::before{left:10px}.label::after{right:10px}
+.label:hover{transform:translateY(-2px)}.label:active{transform:translateY(1px)}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);padding:14px var(--pad);color:var(--fg);transition:color .3s}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:17px}
+nav a:not(.logo){position:relative}
+.logo{margin-right:auto;font:800 26px/1 "Anybody",sans-serif;font-stretch:130%;letter-spacing:-.03em;opacity:0;pointer-events:none;transition:opacity .3s}
+.lewat-hero .logo{opacity:1;pointer-events:auto}
+.cerah{--fg:var(--tinta)}nav,#k1 .kecil{text-shadow:0 0 14px #14201fb3,0 0 3px #14201f80}.cerah nav{text-shadow:0 0 12px #eef0ec,0 0 3px #eef0ec}nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -46px;background:linear-gradient(#07080be6 25%,#07080b00);opacity:0;pointer-events:none;transition:opacity .35s}.menyelam nav::before{opacity:1}
+.isi nav{text-shadow:none;background:var(--kapas);--fg:var(--tinta)}
+
+/* film */
+#film{height:790svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--hujan)}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+.lapis{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
+.lapis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#jalan{transform-origin:49.6% 62%}#jalan img{object-position:50% 78%;filter:brightness(.72) contrast(1.08)}
+#jalan::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,24,25,.5),transparent 45%,rgba(14,24,25,.35))}
+#dekat img{object-position:50% 58%;filter:brightness(.9)}
+.celah{position:absolute;left:0;top:0;aspect-ratio:2/3;box-shadow:0 0 0 200vw #07080b;transform-origin:55.1% 78%;will-change:transform,opacity}
+.celah img{width:100%;height:100%;display:block}
+.celah::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080b,transparent 20%,transparent 80%,#07080b)}
+#kuning{background:var(--kemarau)}#terang img{object-position:50% 30%}#terang::after{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#eef0ec,#eef0ec00)}
+#rak{background:var(--kapas)}#rak img{top:auto;bottom:0;height:62%;object-position:50% 40%}
+.kata{z-index:2;position:absolute;inset:0;visibility:hidden;color:var(--fg);pointer-events:none}
+.kata a{pointer-events:auto}
+.baris{display:block;overflow:hidden;padding:.08em .06em .16em 0;margin:-.08em 0 -.14em}
+.baris>span{display:block;will-change:transform}
+
+.merek{position:absolute;inset:0;font-family:"Anybody","Arial Black",sans-serif;font-variation-settings:var(--puff);letter-spacing:-.045em;line-height:1;color:#fff;font-size:18.2vw;font-size:var(--mf,18.2vw);will-change:transform}
+.merek span{position:absolute;top:8svh;will-change:transform}
+.merek span:first-child{right:calc(50% + .2vw)}
+.merek span:last-child{left:calc(50% + .2vw)}
+@keyframes kembang{from{font-variation-settings:"wdth" 50,"wght" 200;opacity:0}to{font-variation-settings:var(--puff);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.merek{opacity:0}.siap .merek{opacity:1}.siap .merek span{animation:kembang 1.3s cubic-bezier(.2,.9,.2,1) backwards}}
+.ukur{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}.ukur span{position:absolute;font:100px/1 "Anybody","Arial Black",sans-serif;font-variation-settings:var(--puff);letter-spacing:-.045em;white-space:nowrap}
+
+#k0 p{position:absolute;left:var(--pad);bottom:34px;font-size:clamp(18px,1.6vw,27px);line-height:1.25;font-weight:600;max-width:9.5em}
+#k0 .label{position:absolute;right:var(--pad);bottom:34px}
+.besar{font-size:12vw;letter-spacing:-.045em;line-height:.9}
+.kecil{font-size:clamp(19px,1.7vw,30px);line-height:1.3;font-weight:550;max-width:17em;margin-top:.9em}
+#k1 div{position:absolute;left:var(--pad);top:16svh}
+#k3 div{position:absolute;left:56vw;top:28svh}
+#k3 .besar{font-size:17.6vw;margin-left:-.04em}
+#k2 h2{font-size:clamp(28px,5vw,96px);position:absolute;top:38svh}
+#k2 .ki{left:var(--pad)}#k2 .ka{right:var(--pad);text-align:right}
+#k4 div{position:absolute;left:var(--pad);right:var(--pad);top:14svh;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+#k4 h2{font-size:clamp(40px,6.6vw,126px)}
+#k4 .label{--lb:var(--tinta);--lt:#fff;margin-bottom:.6em}
+#ritsleting{z-index:2;left:auto;right:max(3px,calc(var(--pad) - 36px));top:50%;width:28px;height:42svh;transform:translateY(-50%);transition:opacity .4s}
+
+/* isi */
+section{position:relative}
+#tentang{background:var(--kapas);padding:clamp(110px,13vw,220px) var(--pad) clamp(70px,8vw,130px)}
+#tentang h2{font-size:clamp(38px,6.9vw,132px);max-width:12em}
+.dua{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,90px);margin-top:clamp(56px,8vw,130px);align-items:end}
+.dua p{max-width:33em;font-size:clamp(18px,1.45vw,24px)}
+.dua p+p{margin-top:1em}
+.tahun{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.tahun li{position:relative;height:clamp(120px,15vw,240px);background:var(--hujan);color:#fff;font-weight:650;font-size:clamp(12px,1.1vw,18px);padding:10px 0 0 clamp(4px,.7vw,12px)}
+.tahun .k{background:var(--kemarau);color:var(--tinta)}
+.tahun [aria-current]{background:var(--merah);color:#fff;margin-top:-28px;height:calc(100% + 28px)}
+.tahun abbr{text-decoration:none}
+#kini{margin-top:18px;font-weight:600;font-size:clamp(18px,1.45vw,24px)}
+#kini+small{display:block;font-size:15px;margin-top:4px;color:#46544f}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+small{font-size:15px}
+/* galeri jaket: menggulir ke bawah menggeser ke samping. Tebal huruf nama = tebal jaket */
+#jaket{height:760svh;background:#0b2733}
+.geser{position:sticky;top:0;height:100svh;overflow:hidden}
+.rel{display:flex;height:100%;will-change:transform}
+.lembar{flex:0 0 100%;position:relative;overflow:hidden;background:var(--bg);color:var(--fgp)}
+.nama{font-family:"Anybody","Arial Black",sans-serif;font-weight:800;position:absolute;left:0;width:100vw;top:51svh;text-align:center;color:var(--nm);font-size:var(--nf,15vw);line-height:1;letter-spacing:-.045em;transform:translateY(-62%) translateX(var(--geserNama,0));white-space:nowrap}
+.foto{position:absolute;left:28vw;width:44vw;top:72px;bottom:0;overflow:hidden;transform:translateX(var(--geserJaket,0))}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .nama{left:-28vw;right:auto;width:100vw;top:calc(51svh - 72px);color:var(--on);opacity:.45;transform:translateY(-62%) translateX(calc(var(--geserNama,0vw) - var(--geserJaket,0vw)))}
+.asal{position:absolute;left:var(--pad);bottom:36px;width:min(23vw,390px);font-size:clamp(16px,1.2vw,20px);line-height:1.45}
+.lembar dl{position:absolute;right:var(--pad);bottom:36px;width:min(21vw,310px);display:grid;gap:14px;font-size:clamp(16px,1.2vw,20px);line-height:1.35}
+.lembar dt,.rinci dt{font-weight:700}.lembar dd,.rinci dd{margin:0}
+.urut{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:80px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;color:var(--urut,#0b2733);transition:color .3s;font-size:16px}
+.urut p{max-width:min(20vw,17em)}.urut div{display:flex;flex-direction:column;align-items:flex-end}@media (hover:hover) and (min-width:821px){.urut div a{min-height:27px;border-bottom-width:2px}}
+.urut a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.urut a:hover{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.urut a[aria-current]{border-color:currentColor}
+
+#kaos{background:var(--kemarau);padding-top:clamp(90px,9vw,150px);--dasar:var(--kemarau)}
+.kepala{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,70px);align-items:center;padding:0 var(--pad)}
+#kaos h2{font-size:clamp(84px,15vw,280px);font-weight:300;font-stretch:112%;letter-spacing:-.05em;line-height:.85;margin-left:-.04em}
+#k3 .besar{font-weight:300;font-stretch:112%;letter-spacing:-.05em}
+.kepala p{max-width:27em;margin:1.6em 0 1.2em;font-size:clamp(18px,1.45vw,24px)}
+.kepala figure{height:min(78svh,64vw);justify-self:end;aspect-ratio:4/5}.kepala img{width:100%;height:100%;object-fit:cover;display:block}
+.nomor input,.hari input{position:absolute;opacity:0;width:1px;height:1px}
+input:focus-visible+span{outline:3px solid currentColor;outline-offset:6px}
+.model{padding:clamp(70px,8vw,130px) var(--pad) 0}
+.model ul{list-style:none;margin:clamp(24px,2.6vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(30px,3vw,52px) clamp(14px,1.6vw,28px)}
+.model li{display:flex;flex-direction:column}.bingkai{position:relative;overflow:hidden;aspect-ratio:1}.bingkai img,.bingkai svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:var(--o);transition:transform 1.1s var(--halus)}
+.model h4{font:300 clamp(29px,2.7vw,50px)/1 "Anybody",sans-serif;font-stretch:112%;letter-spacing:-.045em;margin-top:.5em}.model p{margin-top:.45em;text-wrap:pretty;font-size:clamp(17px,1.25vw,21px);max-width:23em}
+.model .lebar{grid-column:span 2}.model .lebar .bingkai{aspect-ratio:2/1}
+.model .besar-foto{grid-area:span 2/span 2}.model .besar-foto .bingkai{flex:1 1 0;min-height:0;aspect-ratio:auto}.model .besar-foto h4{font-size:clamp(40px,5.4vw,100px)}
+.bahan{padding-top:clamp(70px,8vw,130px)}
+.model h3,.bahan h3,.tebal h3,.ukur-kaos h3,.rawat h3,.tanya h3{font-size:clamp(28px,3.3vw,60px)}
+.bahan h3{padding:0 var(--pad) .7em}
+.helaian{display:flex;height:clamp(340px,62svh,640px)}
+.helai{flex:1 1 0;min-width:0;border:0;padding:0;background:#ccc center/cover;cursor:pointer;position:relative;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);font:inherit;color:var(--tinta)}
+.helai[aria-pressed=true]{flex-grow:4.2}
+.helai span{position:absolute;left:14px;bottom:14px;background:#fff;padding:7px 12px;border-radius:3px;font-weight:650;font-size:clamp(14px,1.1vw,18px);white-space:nowrap}
+.helai:focus-visible{outline-offset:-7px;outline-width:4px;outline-color:#fff}
+.helai:hover:not([aria-pressed=true]){flex-grow:1.35}
+#rinci{padding:clamp(24px,3vw,44px) var(--pad) 0;min-height:15em}
+.rinci{display:grid;grid-template-columns:4fr 4fr 5fr;gap:clamp(18px,3vw,60px)}.rinci[hidden]{display:none}
+.rinci h4{font:300 clamp(34px,4vw,74px)/.95 "Anybody",sans-serif;font-stretch:112%;letter-spacing:-.045em}
+.rinci p{font-size:clamp(18px,1.4vw,23px);max-width:24em}
+.rinci dl{display:grid;gap:10px}.rinci dl div{display:grid;grid-template-columns:8.5em 1fr;gap:12px}
+.tebal{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,6vw,100px);background:var(--kapas);align-items:stretch}
+.tebal>div:last-child{padding:clamp(40px,5vw,90px) var(--pad);align-self:center}
+.tebal p{max-width:30em;margin-top:1.1em}
+.lensa{position:relative;min-height:min(50vw,86svh)}
+.lensa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.lensa img.on{opacity:1}
+.nomor,.hari{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.nomor span,.hari span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--tinta);font-weight:650;cursor:pointer}
+.nomor input:checked+span{color:#fff}
+.gsm{font:300 clamp(34px,4.4vw,80px)/1 "Anybody",sans-serif;font-stretch:112%;letter-spacing:-.045em;margin-bottom:.35em}
+.gsm b{display:block;font:450 18px/1.5 "Hanken Grotesk",sans-serif;letter-spacing:0;margin-top:12px;max-width:28em}
+
+#cocok{background:var(--hujan);color:#fff;padding:clamp(90px,10vw,170px) var(--pad)}
+#cocok h2,#panduan h2{font-size:clamp(38px,6.4vw,122px);max-width:12em}
+.hari span{box-shadow:inset 0 0 0 2px #fff}.hari input:checked+span{color:var(--tinta)}
+.hasil{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,90px);align-items:center;margin-top:clamp(28px,4vw,60px)}.hasil[hidden]{display:none}
+.gambar{position:relative;height:clamp(300px,58svh,620px)}
+.gambar{display:grid;grid-template-columns:3fr 2fr;transition:grid-template-columns .7s var(--halus)}.bk{display:block;overflow:hidden;min-width:0;min-height:0}.gambar img{width:100%;height:100%;object-fit:cover;display:block}
+.hasil h3{font-size:clamp(28px,3vw,54px)}.hasil p{margin-top:1em;font-size:clamp(18px,1.45vw,24px);max-width:24em}
+
+#panduan{background:var(--kapas);padding:clamp(90px,10vw,170px) var(--pad)}
+.ukur-kaos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:center;margin-top:clamp(40px,5vw,80px)}
+.peta{position:relative;background:#e2e2e2;aspect-ratio:1}.peta img,.peta svg{position:absolute;inset:0;width:100%;height:100%}
+.ukur-kaos p{margin-top:1em;max-width:32em}.abc{margin-top:1.2em;display:grid;gap:12px}.abc div{display:grid;grid-template-columns:2.2em 1fr}.abc dt{font-weight:800;font-family:"Anybody",sans-serif;font-stretch:130%}.abc dd{margin:0}
+.isi-nanti{font-weight:650}
+.rawat,.tanya{display:grid;grid-template-columns:4fr 8fr;gap:clamp(20px,4vw,70px);margin-top:clamp(70px,8vw,140px)}
+.rawat dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.6vw,44px)}.rawat dt{font-weight:750;font-size:20px}.rawat dd{margin:4px 0 0;max-width:26em}
+.tanya details{border-top:2px solid var(--tinta)}.tanya details:last-child{border-bottom:2px solid var(--tinta)}
+.tanya summary{cursor:pointer;font-weight:650;font-size:clamp(18px,1.5vw,25px);padding:18px 44px 18px 0;position:relative;list-style:none}.tanya summary::-webkit-details-marker{display:none}
+.tanya summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat}
+.tanya details[open] summary::after{background-size:100% 2.5px,0 0}
+.tanya details p{padding:0 44px 22px 0;max-width:36em}
+
+#kontak{background:var(--merah);color:#fff;padding:clamp(100px,10vw,170px) var(--pad) 0;overflow:hidden}
+#kontak h2{font-size:clamp(42px,7.6vw,146px)}
+#kontak dl{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,3.4vw,56px) clamp(28px,6vw,120px);margin-top:clamp(48px,6vw,96px);max-width:1100px}
+#kontak dt{font-weight:650}
+#kontak dd{margin:4px 0 0;font-size:clamp(21px,2vw,34px);line-height:1.3}
+#kontak footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(70px,9vw,150px);font-size:16px}
+#kontak footer .henti{margin-left:auto}#kontak footer a{display:inline-flex;align-items:center;min-height:44px}
+.raksasa{font-family:"Anybody","Arial Black",sans-serif;font-variation-settings:var(--puff);font-size:17.5vw;line-height:.8;letter-spacing:-.045em;margin:.16em 0 -.14em -.03em;white-space:nowrap;color:#8b3820}
+
+/* ---------- gerak: kain, benang, cuaca. Mesinnya di assets/gerak.js */
+.hr{display:inline-block;will-change:transform}
+.stage,.lembar{content-visibility:auto}
+.jauh,.jauh *,.jauh *::before,.jauh *::after{animation:none!important;will-change:auto!important}
+main{overflow-x:clip}#kaos h2{white-space:nowrap}.kepala>div{min-width:0}.kepala figure{overflow:hidden}
+.brs-mask{padding:.06em .05em .2em 0;margin:-.06em 0 -.2em}
+.cuaca,#cuacaJaket,#cuacaTahun,#kain,#lup{position:absolute;pointer-events:none}
+.cuaca,#cuacaJaket{inset:0;width:100%;height:100%}
+#cocok>:not(.cuaca),#kontak>:not(.cuaca){position:relative;z-index:1}
+.musim{position:relative}#cuacaTahun{left:0;top:-28px;width:100%;height:calc(100% + 28px)}
+.tahun li{transition:transform .5s var(--halus);cursor:default}
+.tirai{position:relative}#kain{left:0;top:0;width:100%;height:100%}.helaian{position:relative}.helai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kain-siap .helai{background:none}.kain-siap .helai img{visibility:hidden}
+.helai span{transition:transform .4s var(--halus)}
+.lensa{overflow:hidden}#lup{inset:0;width:100%;height:100%}
+.jahit{fill:none;stroke:var(--b);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:15 13;animation:jahitJalan 1.1s linear infinite}
+.lebar .jahit,.besar-foto .jahit{stroke-width:8;stroke-dasharray:18 16}
+.buka{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round;stroke-dasharray:1.02 3;stroke-dashoffset:1.02}
+.model li.aktif .bingkai img,.model li.aktif .bingkai svg{transform:scale(1.13)}
+.model h4{transition:font-variation-settings .4s steps(5);font-variation-settings:"wdth" 112,"wght" 300}.model li.aktif h4{font-variation-settings:"wdth" 112,"wght" 760}
+@keyframes jahitJalan{to{stroke-dashoffset:-28}}
+.lebar .jahit,.besar-foto .jahit{animation-name:jahitLebar}@keyframes jahitLebar{to{stroke-dashoffset:-34}}
+@keyframes jahitTurun{to{background-position:0 9px}}
+@keyframes jahitKanan{to{background-position:14px 0}}
+.pita{position:relative;z-index:2;height:66px;margin:-33px -2vw;transform:rotate(-1.6deg);overflow:hidden;background:var(--kemarau)}.pita canvas{display:block;width:100%;height:100%}
+.peta .garis path{fill:none;stroke:var(--merah);stroke-width:4;transition:stroke-width .3s var(--halus)}.garis{transition:opacity .3s}.garis circle{fill:var(--merah)}.garis text{font:700 36px "Hanken Grotesk",sans-serif;text-anchor:middle;fill:#fff}
+.ukur-kaos[data-u] .garis{opacity:.22}.ukur-kaos[data-u=A] [data-u=A],.ukur-kaos[data-u=B] [data-u=B],.ukur-kaos[data-u=C] [data-u=C]{opacity:1}
+.ukur-kaos[data-u=A] [data-u=A] path,.ukur-kaos[data-u=B] [data-u=B] path,.ukur-kaos[data-u=C] [data-u=C] path{stroke-width:9}
+.abc div{transition:transform .35s var(--halus)}
+.rawat svg{display:block;width:84px;height:84px;margin-bottom:14px;overflow:visible;fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--halus)}
+.rawat .isi{fill:var(--kemarau)}.rawat .ombak,.rawat .tetes,.rawat .pantul{stroke:var(--merah)}.rawat .putus{stroke-dasharray:6 6;animation:jahitJalan 3s linear infinite}
+.ombak{animation:ombak 1.7s linear infinite}@keyframes ombak{to{transform:translateX(36px)}}
+.gelembung circle{animation:gelembung 2.6s ease-in infinite}.gelembung circle:nth-child(2){animation-delay:-1.1s}.gelembung circle:nth-child(3){animation-delay:-1.9s}@keyframes gelembung{0%{transform:translateY(22px);opacity:0}35%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
+.putar{transform-origin:44px 50px;animation:putar 2.4s cubic-bezier(.45,.2,.55,.8) infinite}@keyframes putar{to{transform:rotate(360deg)}}
+.ayun{transform-origin:44px 8px;animation:ayun 2.7s ease-in-out infinite alternate}@keyframes ayun{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}.ikon-denim .ayun{animation-duration:2.1s}.ikon-varsity .ayun{animation-duration:3.3s}
+.tetes path{animation:tetes 1.5s ease-in infinite}.tetes path:nth-child(2){animation-delay:-.6s}.tetes path:nth-child(3){animation-delay:-1.1s}@keyframes tetes{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.pantul path{animation:pantul 1.4s linear infinite}.pantul path:nth-child(2){animation-delay:-.5s;--ke:0px}.pantul path:nth-child(3){animation-delay:-.95s;--ke:13px}@keyframes pantul{0%{transform:translateY(-8px);opacity:0}15%{opacity:1}62%{transform:translateY(33px);opacity:1}100%{transform:translate(var(--ke,-13px),20px);opacity:0}}
+/* foto adegan tidak pernah benar-benar diam. Properti scale/translate/rotate tidak menabrak transform dari scroll */
+#dekat img,#terang img,.kepala img,.lensa img,.bk img{animation:napas 11s ease-in-out infinite alternate}@keyframes napas{from{scale:1.02}to{scale:1.075;translate:-.9% .8%}}
+.bk:last-child img{animation-duration:8s;animation-direction:alternate-reverse}
+#rak img{transform-origin:50% 0;animation:gantung 5.5s ease-in-out infinite alternate}@keyframes gantung{from{transform:scale(1.03) skewX(-.8deg)}to{transform:scale(1.03) skewX(.8deg)}}
+#jalan::after{content:"";position:absolute;inset:20% -60% 0;background:radial-gradient(38% 30% at 30% 55%,#cfd8d855,transparent),radial-gradient(34% 26% at 70% 70%,#cfd8d84d,transparent);animation:kabut 24s ease-in-out infinite alternate}@keyframes kabut{from{transform:translateX(-16%)}to{transform:translateX(16%)}}
+.bingkai img,.bingkai svg{animation:napas 9s ease-in-out infinite alternate}.model li:nth-child(even) .bingkai>*{animation-duration:12s;animation-direction:alternate-reverse}
+.foto img{scale:1.06}#windbreaker .foto img{scale:1.17;transform-origin:30% 45%}
+.asal,.lembar dl{transition:opacity .5s,translate .7s var(--halus)}.gerak .lembar:not(.aktif) .asal{opacity:0;translate:-26px 0}.gerak .lembar:not(.aktif) dl{opacity:0;translate:26px 0}
+/* tanya jawab membuka mulus di peramban yang mendukung */
+:root{interpolate-size:allow-keywords}.tanya details::details-content{height:0;overflow:clip;transition:height .45s var(--halus),content-visibility .45s allow-discrete}.tanya details[open]::details-content{height:auto}
+.tanya summary{transition:transform .35s var(--halus)}.tanya summary::after{transition:rotate .45s var(--halus),background-size .3s}.tanya details[open] summary::after{rotate:180deg}
+.nomor span,.hari span{background:linear-gradient(var(--isi,var(--tinta)),var(--isi,var(--tinta))) 0 100%/100% 0 no-repeat;transition:background-size .35s var(--halus),color .2s}.hari{--isi:#fff}
+.nomor input:checked+span,.hari input:checked+span{background-size:100% 100%}
+.henti{font:inherit;color:inherit;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#kontak dl>div{transition:transform .4s var(--halus)}
+@media (hover:hover) and (pointer:fine){
+  nav a:not(.logo)::after,.urut a::after,#kontak dl>div::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:3px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 14px) 0 0/14px 3px;clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--halus);animation:jahitKanan .7s linear infinite}
+  nav a:not(.logo):hover::after,#kontak dl>div:hover::after{clip-path:inset(0)}
+  #kontak dl>div{position:relative;padding-bottom:12px}#kontak dl>div::after{bottom:0}#kontak dl>div:hover{transform:translateX(12px)}
+  .label:hover::before,.label:hover::after{animation-duration:.35s;opacity:1}
+  .nomor label:hover span,.hari label:hover span{background-size:100% 100%;color:#fff}.hari label:hover span{color:var(--tinta)}
+  .helai:hover span{transform:translateY(-8px)}
+  .tanya summary:hover{transform:translateX(12px)}.tanya summary:hover::after{rotate:90deg}
+  .rawat dl>div:hover svg{transform:scale(1.16) rotate(-3deg)}
+  .abc div:hover{transform:translateX(10px)}
+  .tahun li:hover{transform:translateY(-12px)}
+  .gambar:has(.bk:last-child:hover){grid-template-columns:2fr 3fr}.gambar:has(.bk:first-child:hover){grid-template-columns:4fr 1.4fr}
+}
+.jeda *,.jeda *::before,.jeda *::after{animation-play-state:paused!important}
+
+@media (max-aspect-ratio:8/5){#k0 p{top:23px;bottom:auto;max-width:none;font-size:18px}}
+@media (max-aspect-ratio:1/1){
+  .raksasa{font-size:16.2vw}
+  nav{gap:13px}nav a{font-size:15.5px}.logo{font-size:21px}
+  .urut div{flex-direction:row}
+  .nama{top:21svh;transform:translateY(-50%) translateX(var(--geserNama,0))}
+  .foto{left:0;width:100%;top:21svh;bottom:auto;height:39svh}.foto .nama{left:0;top:0;transform:translateY(-50%) translateX(calc(var(--geserNama,0vw) - var(--geserJaket,0vw)))}
+  .asal{left:var(--pad);right:var(--pad);width:auto;top:62svh;bottom:auto;font-size:15.5px;line-height:1.4}
+  .lembar dl{left:var(--pad);right:var(--pad);width:auto;bottom:18px;gap:6px;font-size:15px}.lembar dl div{display:grid;grid-template-columns:8.6em 1fr;gap:8px}
+  .urut{top:70px;font-size:13.5px}.urut p{display:none}.urut div{width:100%;justify-content:space-between;gap:4px}
+  .merek span{top:14svh}#rak img{height:58%}
+  .merek span:first-child{right:calc(50% + .3vw)}.merek span:last-child{left:calc(50% + .3vw)}
+  #k0 p{max-width:9.5em;top:calc(17svh + var(--mf,19vw));bottom:auto;font-size:19px}
+  #k0 .label{left:var(--pad);right:auto;bottom:28px}
+  #k1 div,#k3 div{left:var(--pad);right:var(--pad);top:10.5svh}
+  .besar{font-size:17vw}#k3 .besar{font-size:34vw}
+  .kecil{margin-top:.6em;font-size:18px}
+  #k2 h2{font-size:7.4vw;top:16svh}#k2 .ka{top:auto;bottom:12svh}
+  #k4 div{top:10.5svh;display:block}#k4 h2{font-size:10vw;margin-bottom:.45em}
+  #ritsleting{display:none}
+}
+@media (max-width:700px){
+  .dua,.kepala,.rinci,.tebal,.hasil,.ukur-kaos,.rawat,.tanya,.rawat dl,#kontak dl{grid-template-columns:1fr}
+  .model ul{grid-template-columns:1fr 1fr}.model .besar-foto .bingkai{flex:none;aspect-ratio:1}
+  .rinci{align-content:start}.lensa{min-height:74vw}.kepala figure{height:auto;width:100%}
+  .helaian{flex-direction:column;height:auto}.helai{flex:none;height:64px;transition:height .5s cubic-bezier(.2,.8,.2,1)}.helai[aria-pressed=true]{height:240px}
+  .hari span{padding:0 15px}.gambar{height:78vw}
+  .tahun{grid-template-columns:repeat(6,1fr)}.tahun li{height:84px;padding-left:8px;font-size:14px}
+  .tahun [aria-current]{margin-top:0;height:auto}
+}
+/* tablet tegak: foto jaket utuh di kanan, cerita di kiri, rincian di bawah */
+@media (min-width:701px) and (max-aspect-ratio:1/1){
+  nav{gap:28px}nav a{font-size:19px}.logo{font-size:28px}
+  .label{min-height:60px;padding:0 40px;font-size:21px}
+  #k0 p{font-size:29px;max-width:11em}.kecil{font-size:27px;max-width:19em}.kecil span{text-wrap:balance}#k2 h2{font-size:7vw}
+  #k3 div{top:9.5svh}#k3 .besar{font-size:30vw}#k4 h2{font-size:7.7vw}#rak img{height:63%}
+  .hasil{grid-template-columns:1fr}.gambar{height:56vw}.helaian{height:44svh}
+  .foto{left:36vw;width:64vw;height:61svh}.foto .nama{left:-36vw}
+  .asal{right:auto;width:calc(36vw - var(--pad) - 26px);top:35svh;font-size:clamp(17px,2.1vw,21px);line-height:1.5}
+  .lembar dl{top:85.5svh;bottom:auto;grid-template-columns:1fr 1fr;gap:28px;font-size:clamp(18px,2.1vw,21px)}.lembar dl div{display:block}
+  .urut{top:80px;font-size:18px}
+}
+@media (min-width:701px) and (max-width:900px){
+  .dua{grid-template-columns:1fr}.dua p{max-width:38em}.tahun li{height:150px}
+  .rinci{grid-template-columns:1fr 1.35fr;grid-template-rows:auto 1fr;row-gap:12px}.rinci dl{grid-area:1/2/3/3}
+  .helai[aria-pressed=true]{flex-grow:3.2}.helai span{left:8px;bottom:10px;padding:6px 8px;font-size:13px}
+}
+/* layar sentuh mendatar: daftar jaket dua kolom, supaya tidak menabrak nama besar */
+@media (hover:none) and (min-aspect-ratio:1/1){.urut div{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 22px;justify-items:end}}
+@media (prefers-reduced-motion:reduce){#jaket{height:auto}.geser{position:static;height:auto}.rel{display:block;transform:none!important}.lembar{height:100svh}.urut{display:none}
+  html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.henti{display:none}}
+</style>
+</head>
+<body>
+<a class="lewati" href="#tentang">Langsung ke isi</a>
+<span class="ukur" aria-hidden="true"><span id="ukur"></span></span>
+<nav aria-label="Utama">
+  <a class="logo" href="#film">fanafa</a>
+  <a href="#jaket">Jaket</a><a href="#kaos">Kaos</a><a href="#panduan">Panduan</a><a href="#kontak">Kontak</a>
+</nav>
+
+<main>
+<div id="film">
+  <div class="stage">
+    <div class="lapis" id="rak"><img data-src="assets/foto/rak.webp" decoding="async" alt="Kaos berbagai warna di gantungan"></div>
+    <div class="lapis" id="kuning"></div>
+    <div class="lapis" id="terang"><img data-src="assets/foto/kaos.webp" decoding="async" alt="Kaos putih polos dipakai di ruangan terang"></div>
+    <div class="celah" id="celah"><img data-src="assets/foto/celah.webp" decoding="async" alt="Ritsleting emas jaket kulit hitam yang terbuka"></div>
+    <div class="lapis" id="dekat"><img data-src="assets/foto/jashujan.webp" decoding="async" alt="Punggung jas hujan kuning yang basah"></div>
+    <div class="lapis" id="jalan"><img src="assets/foto/jalan.webp" alt="Orang berjas hujan kuning di jalan berkabut" fetchpriority="high"></div>
+    <canvas id="hujan" aria-hidden="true"></canvas>
+    <h1 class="merek" id="merek" aria-label="Fanafa"><span aria-hidden="true">fan</span><span aria-hidden="true">afa</span></h1>
+    <div class="kata" id="k0"><p>Jaket dan kaos untuk negeri dua musim.</p><a class="label" href="#kontak">Hubungi kami</a></div>
+    <div class="kata" id="k1"><div><h2 class="besar"><span class="baris"><span id="puff">jaket</span></span></h2><p class="kecil baris"><span>Dipakai saat hujan turun dan udara mulai dingin.</span></p></div></div>
+    <div class="kata" id="k2">
+      <h2 class="ki"><span class="baris"><span>Buka</span></span><span class="baris"><span>jaketnya,</span></span></h2>
+      <h2 class="ka"><span class="baris"><span>ada</span></span><span class="baris"><span>kaosnya.</span></span></h2>
+    </div>
+    <div class="kata" id="k3"><div><h2 class="besar"><span class="baris"><span>kaos</span></span></h2><p class="kecil baris"><span>Dipakai saat matahari terik, sendirian atau di balik jaket.</span></p></div></div>
+    <div class="kata" id="k4"><div><h2><span class="baris"><span>Dua potong</span></span><span class="baris"><span>untuk dua musim.</span></span></h2><a class="label" href="#jaket">Lihat koleksi</a></div></div>
+    <canvas id="ritsleting" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<section id="tentang">
+  <h2>Enam jenis jaket, enam bahan kaos.</h2>
+  <div class="dua">
+    <div>
+      <p>Fanafa adalah toko fashion ritel dari Indonesia, negeri dengan musim hujan dan musim kemarau. Kami menjual jaket untuk yang pertama dan kaos untuk yang kedua.</p>
+      <p>Di halaman ini Anda bisa mengenal tiap jenisnya sebelum datang ke toko: dari mana asalnya, terbuat dari apa, dan kapan enak dipakai.</p>
+    </div>
+    <div>
+      <div class="musim"><ol class="tahun" id="tahun" aria-label="Musim sepanjang tahun"></ol><canvas id="cuacaTahun" aria-hidden="true"></canvas></div>
+      <p id="kini" aria-live="polite"></p>
+      <small>Pola umum di Indonesia. Waktunya bisa bergeser di tiap daerah.</small>
+    </div>
+  </div>
+</section>
+
+<section id="jaket" aria-label="Jenis jaket">
+  <div class="geser">
+    <div class="urut"><p>Diurutkan dari yang paling tipis sampai yang paling hangat.</p><div id="urut"><a href="#windbreaker">windbreaker</a><a href="#denim">denim</a><a href="#bomber">bomber</a><a href="#varsity">varsity</a><a href="#parka">parka</a><a href="#puffer">puffer</a></div></div>
+    <div class="rel" id="rel">
+      <article class="lembar" id="windbreaker" style="--bg:#42555a;--nm:#ffffff;--fgp:#ffffff;--on:#14201f" data-wdth="150" data-wght="330">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 330">windbreaker</h3>
+        <div class="foto"><img src="assets/foto/windbreaker.webp" alt="Jaket windbreaker merah, ungu, dan kuning tergantung di depan kain putih" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 330">windbreaker</span></div>
+        <p class="asal">Namanya berarti penahan angin. Iklan John Rissman Company dari Chicago sudah memakainya pada 1942. Kainnya satu lapis dan bisa dilipat kecil, jadi mudah ikut di tas.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Taslan, parasut, atau poliester tipis</dd></div><div><dt>Pas untuk</dt><dd>Naik motor, lari pagi, gerimis ringan</dd></div></dl>
+      </article>
+      <article class="lembar" id="denim" style="--bg:#e3e6df;--nm:#14201f;--fgp:#14201f;--on:#ffffff" data-wdth="150" data-wght="520">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 520">denim</h3>
+        <div class="foto"><img src="assets/foto/denim.webp" alt="Jaket denim biru tua dipakai terbuka di atas kaos putih" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 520">denim</span></div>
+        <p class="asal">Levi Strauss membuat jaket denim untuk para pekerja sejak sekitar 1880. Model trucker dengan dua saku dada menyusul pada 1960-an. Warnanya memudar mengikuti pemakainya.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Katun denim, ada yang dicampur elastan</dd></div><div><dt>Pas untuk</dt><dd>Akhir pekan, malam yang tidak terlalu dingin</dd></div></dl>
+      </article>
+      <article class="lembar" id="bomber" style="--bg:#a3452a;--nm:#ffffff;--fgp:#ffffff;--on:#14201f" data-wdth="150" data-wght="640">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 640">bomber</h3>
+        <div class="foto"><img src="assets/foto/bomber.webp" alt="Jaket bomber warna bata di gantungan putih" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 640">bomber</span></div>
+        <p class="asal">Berawal dari MA-1, jaket pilot militer Amerika pada 1950-an. Lapisan dalamnya oranye supaya pilot yang jatuh mudah ditemukan. Pinggang dan mansetnya rib, jadi udara dingin tertahan.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Taslan, nilon, atau satin dengan pelapis dalam</dd></div><div><dt>Pas untuk</dt><dd>Nongkrong malam, perjalanan pulang kerja</dd></div></dl>
+      </article>
+      <article class="lembar" id="varsity" style="--bg:#14201f;--nm:#f5c324;--fgp:#ffffff;--on:#ffffff" data-wdth="150" data-wght="740">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 740">varsity</h3>
+        <div class="foto"><img src="assets/foto/varsity.webp" alt="Jaket varsity marun berlengan putih dengan huruf B di dada" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 740">varsity</span></div>
+        <p class="asal">Lahir dari sweter berhuruf milik tim bisbol Harvard, 1865. Bentuk yang kita kenal, badan wol dan lengan kulit, sudah umum pada 1930-an. Huruf di dada adalah inisial tim.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Fleece atau wol, lengan kulit sintetis</dd></div><div><dt>Pas untuk</dt><dd>Kampus, kantor, dan ruangan ber-AC</dd></div></dl>
+      </article>
+      <article class="lembar" id="parka" style="--bg:#cfd6c6;--nm:#26352b;--fgp:#14201f;--on:#ffffff" data-wdth="150" data-wght="830">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 830">parka</h3>
+        <div class="foto"><img src="assets/foto/parka.webp" alt="Parka hijau zaitun dengan saku besar dan kancing depan" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 830">parka</span></div>
+        <p class="asal">Orang Inuit di Arktik membuatnya dari kulit karibu dan anjing laut. Tentara Amerika memakai versi fishtail sejak 1950. Panjangnya melewati pinggul, dengan tudung dan saku besar.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Kanvas katun atau taslan berlapis</dd></div><div><dt>Pas untuk</dt><dd>Hujan yang lama, perjalanan ke dataran tinggi</dd></div></dl>
+      </article>
+      <article class="lembar" id="puffer" style="--bg:#f5c324;--nm:#14201f;--fgp:#14201f;--on:#ffffff" data-wdth="150" data-wght="900">
+        <h3 class="nama" style="font-variation-settings:'wdth' 150,'wght' 900">puffer</h3>
+        <div class="foto"><img src="assets/foto/puffer.webp" alt="Jaket puffer kuning kunyit yang tebal" width="1150" height="1350" loading="lazy"><span class="nama" aria-hidden="true" style="font-variation-settings:'wdth' 150,'wght' 900">puffer</span></div>
+        <p class="asal">Eddie Bauer hampir mati kedinginan saat memancing, lalu merancang jaket berisi bulu pada 1930-an. Jahitan mendatar menahan isian supaya tetap merata dan menyimpan udara hangat.</p>
+        <dl><div><dt>Bahan yang umum</dt><dd>Nilon atau poliester, isian dakron atau bulu</dd></div><div><dt>Pas untuk</dt><dd>Berkemah, naik gunung, suhu paling dingin</dd></div></dl>
+      </article>
+    </div>
+    <canvas id="cuacaJaket" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="kaos">
+  <div class="kepala">
+    <div>
+      <h2>kaos</h2>
+      <p>Dari jauh semua kaos polos terlihat sama. Yang membedakan adalah kerah dan bahannya, jadi kenali dulu sebelum memilih warna.</p>
+    </div>
+    <figure><img src="assets/foto/lipat.webp" alt="Enam kaos terlipat: merah, hitam, putih, biru tua, marun, dan kuning" loading="lazy" width="1200" height="1500"></figure>
+  </div>
+  <div class="model" id="model">
+    <h3>Pilih model dan kerahnya</h3>
+    <ul>
+      <li class="besar-foto"><div class="bingkai" style="--o:50% 24%;--b:#a3452a"><img src="assets/foto/oneck.webp" alt="Kaos putih berkerah bulat di gantungan" width="1400" height="1628" loading="lazy"><svg viewBox="0 0 1400 1628" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-oneck" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1628"><path class="buka" pathLength="1" d="M470 280C500 370 590 455 715 455C840 455 930 385 966 270M520 255C545 340 620 405 715 405C800 405 880 345 916 250"/></mask><g mask="url(#m-oneck)"><path class="jahit" d="M470 280C500 370 590 455 715 455C840 455 930 385 966 270M520 255C545 340 620 405 715 405C800 405 880 345 916 250"/></g></svg></div><h4>O-neck</h4><p>Kerah bulat. Paling umum, dan cocok untuk kegiatan apa saja.</p></li>
+      <li><div class="bingkai" style="--o:62% 20%;--b:#f5c324"><img src="assets/foto/vneck.webp" alt="Kaos biru berkerah V" width="800" height="800" loading="lazy"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-vneck" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="800"><path class="buka" pathLength="1" d="M205 18C300 95 440 180 550 242C600 195 640 130 668 62M262 0C340 75 440 140 535 183C590 140 625 80 640 20"/></mask><g mask="url(#m-vneck)"><path class="jahit" d="M205 18C300 95 440 180 550 242C600 195 640 130 668 62M262 0C340 75 440 140 535 183C590 140 625 80 640 20"/></g></svg></div><h4>V-neck</h4><p>Kerah berbentuk V. Leher terlihat lebih jenjang.</p></li>
+      <li><div class="bingkai" style="--o:48% 26%;--b:#a3452a"><img src="assets/foto/polo.webp" alt="Kaos polo putih di gantungan" width="800" height="800" loading="lazy"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-polo" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="800"><path class="buka" pathLength="1" d="M290 105L238 150L297 273L390 258L482 268L533 145L478 97M300 125C315 180 345 225 388 256C430 215 462 160 478 97M357 262L345 475L395 477L412 268"/></mask><g mask="url(#m-polo)"><path class="jahit" d="M290 105L238 150L297 273L390 258L482 268L533 145L478 97M300 125C315 180 345 225 388 256C430 215 462 160 478 97M357 262L345 475L395 477L412 268"/></g></svg></div><h4>Polo</h4><p>Kerah lipat dan kancing. Untuk acara semi-formal atau seragam.</p></li>
+      <li><div class="bingkai" style="--o:52% 24%;--b:#f5c324"><img src="assets/foto/henley.webp" alt="Henley hitam dengan empat kancing di dada" width="800" height="800" loading="lazy"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-henley" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="800"><path class="buka" pathLength="1" d="M282 5C288 70 335 128 400 133L412 215L445 140C520 138 578 90 586 8M406 215L376 482L408 490L432 200"/></mask><g mask="url(#m-henley)"><path class="jahit" d="M282 5C288 70 335 128 400 133L412 215L445 140C520 138 578 90 586 8M406 215L376 482L408 490L432 200"/></g></svg></div><h4>Henley</h4><p>Kerah bulat tanpa lipatan, dengan kancing di dada. Kasual, tapi tetap rapi.</p></li>
+      <li><div class="bingkai" style="--o:46% 24%;--b:#f5c324"><img src="assets/foto/ringer.webp" alt="Kaos putih dengan rib leher dan ujung lengan biru tua" width="800" height="800" loading="lazy"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-ringer" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="800"><path class="buka" pathLength="1" d="M200 75C215 150 290 170 390 172C480 172 535 120 543 45M55 412C110 406 160 414 212 432M606 380C660 372 705 355 743 333"/></mask><g mask="url(#m-ringer)"><path class="jahit" d="M200 75C215 150 290 170 390 172C480 172 535 120 543 45M55 412C110 406 160 414 212 432M606 380C660 372 705 355 743 333"/></g></svg></div><h4>Ringer</h4><p>Rib leher dan ujung lengannya berbeda warna. Gayanya retro.</p></li>
+      <li class="lebar"><div class="bingkai" style="--o:68% 66%;--b:#14201f"><img src="assets/foto/pocket.webp" alt="Kaos putih dengan saku merah bermotif di dada" width="1400" height="700" loading="lazy"><svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-pocket" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="700"><path class="buka" pathLength="1" d="M826 340L1088 330L1103 578L1079 612L877 623L840 590ZM490 70C540 170 620 199 690 199C780 199 850 110 890 10"/></mask><g mask="url(#m-pocket)"><path class="jahit" d="M826 340L1088 330L1103 578L1079 612L877 623L840 590ZM490 70C540 170 620 199 690 199C780 199 850 110 890 10"/></g></svg></div><h4>Pocket tee</h4><p>Kaos dengan saku kecil di dada.</p></li>
+      <li class="lebar"><div class="bingkai" style="--o:14% 40%;--b:#a3452a"><img src="assets/foto/turtleneck.webp" alt="Turtleneck putih, merah, kuning, hijau, dan ungu di rak" width="1400" height="700" loading="lazy"><svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="m-turtleneck" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="700"><path class="buka" pathLength="1" d="M28 50C45 120 60 160 85 158C130 150 180 40 215 38C250 40 262 75 268 110L300 175C280 220 230 280 160 288C110 288 60 270 0 215M5 300C60 365 120 387 170 387C240 380 320 300 355 215"/></mask><g mask="url(#m-turtleneck)"><path class="jahit" d="M28 50C45 120 60 160 85 158C130 150 180 40 215 38C250 40 262 75 268 110L300 175C280 220 230 280 160 288C110 288 60 270 0 215M5 300C60 365 120 387 170 387C240 380 320 300 355 215"/></g></svg></div><h4>Turtleneck</h4><p>Kerahnya menutup leher. Versi pendeknya disebut mock neck. Untuk cuaca dingin atau lapisan dalam jaket.</p></li>
+    </ul>
+  </div>
+  <div class="bahan">
+    <h3>Lihat bahannya dari dekat</h3>
+    <div class="tirai"><canvas id="kain" aria-hidden="true"></canvas><div class="helaian" id="helaian"><button class="helai" type="button" aria-pressed="true" data-k="combed"><img src="assets/foto/combed.webp" alt="" loading="lazy" decoding="async"><span>Combed</span></button><button class="helai" type="button" aria-pressed="false" data-k="carded"><img src="assets/foto/carded.webp" alt="" loading="lazy" decoding="async"><span>Carded</span></button><button class="helai" type="button" aria-pressed="false" data-k="bamboo"><img src="assets/foto/bamboo.webp" alt="" loading="lazy" decoding="async"><span>Bamboo</span></button><button class="helai" type="button" aria-pressed="false" data-k="cvc"><img src="assets/foto/cvc.webp" alt="" loading="lazy" decoding="async"><span>CVC & TC</span></button><button class="helai" type="button" aria-pressed="false" data-k="rayon"><img src="assets/foto/rayon.webp" alt="" loading="lazy" decoding="async"><span>Rayon</span></button><button class="helai" type="button" aria-pressed="false" data-k="dryfit"><img src="assets/foto/dryfit.webp" alt="" loading="lazy" decoding="async"><span>Dry fit</span></button></div></div>
+    <div aria-live="polite" id="rinci">
+      <div class="rinci" data-k="combed"><h4>Cotton combed</h4><p>100% katun. Seratnya disisir, jadi benangnya rata dan sedikit bulunya.</p><dl><div><dt>Di kulit</dt><dd>Lembut dan adem</dd></div><div><dt>Serap keringat</dt><dd>Tinggi</dd></div><div><dt>Pas untuk</dt><dd>Kaos harian, dari pagi sampai malam</dd></div></dl></div>
+      <div class="rinci" data-k="carded" hidden><h4>Cotton carded</h4><p>100% katun yang tidak disisir. Masih ada bintik serat di permukaannya, dan harganya lebih terjangkau.</p><dl><div><dt>Di kulit</dt><dd>Sedikit kasar dan kaku</dd></div><div><dt>Serap keringat</dt><dd>Tinggi</dd></div><div><dt>Pas untuk</dt><dd>Kaos acara, komunitas, atau kerja lapangan</dd></div></dl></div>
+      <div class="rinci" data-k="bamboo" hidden><h4>Bamboo dan modal</h4><p>Serat dari bambu atau kayu beech, biasanya dicampur katun. Kainnya jatuh dan licin di kulit.</p><dl><div><dt>Di kulit</dt><dd>Sangat halus</dd></div><div><dt>Serap keringat</dt><dd>Tinggi</dd></div><div><dt>Pas untuk</dt><dd>Dipakai seharian, juga untuk tidur</dd></div></dl></div>
+      <div class="rinci" data-k="cvc" hidden><h4>CVC dan TC</h4><p>Campuran katun dengan serat lain. CVC lebih banyak katun. TC umumnya 65% poliester dan 35% katun.</p><dl><div><dt>Di kulit</dt><dd>Ringan, agak licin</dd></div><div><dt>Serap keringat</dt><dd>Di bawah katun murni</dd></div><div><dt>Pas untuk</dt><dd>Seragam dan kaos yang sering dicuci</dd></div></dl></div>
+      <div class="rinci" data-k="rayon" hidden><h4>Rayon</h4><p>Serat dari bubur kayu. Jatuh mengikuti lekuk tubuh, tapi mudah kusut.</p><dl><div><dt>Di kulit</dt><dd>Lembut dan dingin</dd></div><div><dt>Serap keringat</dt><dd>Tinggi</dd></div><div><dt>Pas untuk</dt><dd>Gaya santai yang longgar</dd></div></dl></div>
+      <div class="rinci" data-k="dryfit" hidden><h4>Polyester dan dry fit</h4><p>Serat sintetis dengan rajutan berpori. Keringat menyebar di permukaan, lalu cepat kering.</p><dl><div><dt>Di kulit</dt><dd>Licin dan ringan</dd></div><div><dt>Serap keringat</dt><dd>Rendah, tapi cepat kering</dd></div><div><dt>Pas untuk</dt><dd>Lari, futsal, naik gunung</dd></div></dl></div>
+    </div>
+  </div>
+  <div class="tebal">
+    <div class="lensa"><img class="on" src="assets/foto/tumpuk.webp" alt="Tumpukan kain kaos aneka warna" width="1500" height="1000" loading="lazy"><canvas id="lup" aria-hidden="true"></canvas></div>
+    <div>
+      <h3>Makin besar angkanya, makin tipis kaosnya</h3>
+      <p>Angka 20s, 24s, dan 30s adalah nomor benang. Benang 30s lebih halus daripada 20s, jadi kainnya lebih ringan. Angka itu tidak menunjukkan mutu.</p>
+      <fieldset class="nomor" id="nomor"><legend class="sr">Nomor benang</legend>
+        <label><input type="radio" name="nb" value="20" checked><span>20s</span></label><label><input type="radio" name="nb" value="24"><span>24s</span></label><label><input type="radio" name="nb" value="30"><span>30s</span></label>
+      </fieldset>
+      <p class="gsm" id="gsm" aria-live="polite"></p>
+      <small>Kisaran umum di pemasok kain lokal untuk cotton combed. Tiap pabrik bisa berbeda. Rajutan di kaca pembesar hanya ilustrasi.</small>
+    </div>
+  </div>
+</section>
+
+<section id="cocok">
+  <canvas class="cuaca" id="cuacaHari" aria-hidden="true"></canvas>
+  <h2>Hari ini mau ke mana?</h2>
+  <fieldset class="hari" id="hari"><legend class="sr">Pilih kegiatan</legend><label><input type="radio" name="hari" value="0" checked><span>Naik motor</span></label><label><input type="radio" name="hari" value="1"><span>Seharian ber-AC</span></label><label><input type="radio" name="hari" value="2"><span>Hujan tidak berhenti</span></label><label><input type="radio" name="hari" value="3"><span>Keluar malam</span></label><label><input type="radio" name="hari" value="4"><span>Akhir pekan santai</span></label><label><input type="radio" name="hari" value="5"><span>Naik gunung</span></label></fieldset>
+  <div id="hasil" aria-live="polite"><div class="hasil"><div class="gambar"><i class="bk jk"><img src="assets/foto/windbreaker.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/combed.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Windbreaker dan kaos combed 24s</h3><p>Angin tertahan di luar, dan katunnya tetap menyerap keringat waktu macet.</p></div></div><div class="hasil" hidden><div class="gambar"><i class="bk jk"><img src="assets/foto/varsity.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/cvc.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Varsity dan kaos CVC</h3><p>Hangat tanpa terlihat seperti mau naik gunung. Kaosnya tidak mudah kusut sampai sore.</p></div></div><div class="hasil" hidden><div class="gambar"><i class="bk jk"><img src="assets/foto/parka.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/carded.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Parka dan kaos carded</h3><p>Tudung dan panjangnya melindungi lebih banyak. Kaosnya terjangkau, jadi tenang kalau kecipratan.</p></div></div><div class="hasil" hidden><div class="gambar"><i class="bk jk"><img src="assets/foto/bomber.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/bamboo.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Bomber dan kaos bamboo</h3><p>Rib di pinggang menahan dingin. Begitu masuk ruangan, kaos halusnya yang bekerja.</p></div></div><div class="hasil" hidden><div class="gambar"><i class="bk jk"><img src="assets/foto/denim.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/rayon.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Denim dan kaos rayon</h3><p>Yang satu kaku, yang satu jatuh. Dipakai terbuka juga enak.</p></div></div><div class="hasil" hidden><div class="gambar"><i class="bk jk"><img src="assets/foto/puffer.webp" alt="" loading="lazy"></i><i class="bk"><img src="assets/foto/dryfit.webp" alt="" width="900" height="900" loading="lazy"></i></div><div><h3>Puffer dan kaos dry fit</h3><p>Dry fit untuk jalan menanjak. Puffer dikeluarkan saat berhenti di tenda.</p></div></div></div>
+</section>
+
+<div class="pita" aria-hidden="true"><canvas id="pita"></canvas></div>
+
+<section id="panduan">
+  <h2>Pas di badan, awet di lemari.</h2>
+  <div class="ukur-kaos">
+    <div class="peta"><img src="assets/foto/ukur.webp" alt="Kaos dibentangkan rata dengan garis ukur lebar dada, panjang badan, dan panjang lengan" width="1200" height="1200" loading="lazy">
+      <svg viewBox="0 0 1000 1000" aria-hidden="true"><g class="garis" data-u="A"><path pathLength="1" d="M268 440L735 440"/><path class="uj" d="M268 420v40M735 420v40"/><g class="tanda" data-p="268 440 735 440"><circle r="32"/><text y="13">A</text></g></g><g class="garis" data-u="B"><path pathLength="1" d="M594 142L594 868"/><path class="uj" d="M574 142h40M574 868h40"/><g class="tanda" data-p="594 142 594 868"><circle r="32"/><text y="13">B</text></g></g><g class="garis" data-u="C"><path pathLength="1" d="M716 178L868 372"/><path class="uj" d="M700 190l32-24M852 384l32-24"/><g class="tanda" data-p="716 178 868 372"><circle r="32"/><text y="13">C</text></g></g></svg></div>
+    <div>
+      <h3>Cara mengukur</h3>
+      <p>Ambil kaos yang sudah pas di badan, bentangkan rata, lalu ukur tiga bagian ini.</p>
+      <dl class="abc"><div data-u="A"><dt>A</dt><dd><b>Lebar dada.</b> Dari ketiak kiri ke ketiak kanan.</dd></div><div data-u="B"><dt>B</dt><dd><b>Panjang badan.</b> Dari bahu di sebelah kerah sampai ujung bawah.</dd></div><div data-u="C"><dt>C</dt><dd><b>Panjang lengan.</b> Dari jahitan bahu sampai ujung lengan.</dd></div></dl>
+      <p>Untuk jaket, ukur dengan cara yang sama. Beri ruang lebih kalau akan dipakai di atas hoodie.</p>
+      <p class="isi-nanti">[tabel ukuran Fanafa, S sampai XXL]</p>
+    </div>
+  </div>
+  <div class="rawat">
+    <h3>Cara merawat</h3>
+    <dl>
+      <div class="ikon-kaos"><svg viewBox="0 0 88 88" aria-hidden="true"><g class="gelembung"><circle cx="28" cy="28" r="3"/><circle cx="46" cy="22" r="4.5"/><circle cx="60" cy="30" r="2.5"/></g><path d="M8 38H80L72 78H16Z"/><clipPath id="bak"><path d="M8 38H80L72 78H16Z"/></clipPath><g clip-path="url(#bak)"><path class="ombak" d="M-36 54q9-9 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0"/></g></svg><dt>Kaos</dt><dd>Balik bagian dalam ke luar, cuci dengan air dingin, jemur di tempat teduh. Air panas membuat katun menyusut.</dd></div>
+      <div class="ikon-puffer"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="10" y="6" width="68" height="76" rx="7"/><path d="M20 16h12M66 16h2"/><circle cx="44" cy="50" r="25"/><g class="putar"><circle class="isi" cx="44" cy="35" r="6.5"/><circle class="isi" cx="57" cy="57.5" r="6.5"/><circle class="isi" cx="31" cy="57.5" r="6.5"/></g></svg><dt>Puffer</dt><dd>Deterjen ringan, tanpa pelembut. Keringkan dengan suhu rendah bersama dua atau tiga bola tenis bersih supaya isiannya mengembang lagi.</dd></div>
+      <div class="ikon-denim"><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M2 12Q44 20 86 12"/><g class="ayun"><path d="M30 22L18 30 13 54 24 56 26 46V76H62V46L64 56 75 54 70 30 58 22Q44 31 30 22ZM44 28V76M31 42h8v9h-8zM49 42h8v9h-8z"/><path d="M32 11v13M56 11v13"/></g></svg><dt>Denim</dt><dd>Jangan sering dicuci. Balik, pakai air dingin, tanpa pemutih, lalu jemur.</dd></div>
+      <div class="ikon-bomber"><svg viewBox="0 0 88 88" aria-hidden="true"><g class="ayun"><path d="M44 18v-4q0-7 6-7M30 24L44 17 58 24"/><path d="M30 24L18 32 14 58 24 60 26 48V68H62V48L64 60 74 58 70 32 58 24Q44 31 30 24ZM44 29V68M26 62H62"/></g><g class="tetes"><path d="M32 72v5"/><path d="M46 72v5"/><path d="M57 72v5"/></g></svg><dt>Bomber dan windbreaker</dt><dd>Air dingin dan deterjen ringan. Gantung sampai kering, jauhkan dari pengering bersuhu tinggi.</dd></div>
+      <div class="ikon-parka"><svg viewBox="0 0 88 88" aria-hidden="true"><g class="pantul"><path d="M24 4v9"/><path d="M44 0v9"/><path d="M64 4v9"/></g><path d="M6 60Q44 34 82 60"/><path class="putus" d="M10 72Q44 47 78 72"/><path d="M6 60v10M82 60v10"/></svg><dt>Parka</dt><dd>Tanpa pelembut, karena bisa merusak lapisan tahan air. Lepas dulu bulu di tudung kalau bisa dilepas.</dd></div>
+      <div class="ikon-varsity"><svg viewBox="0 0 88 88" aria-hidden="true"><g class="ayun"><path d="M44 2V20"/><path d="M26 20H62V82H26Z"/><circle cx="44" cy="40" r="10"/><path d="M34 60h20M34 69h13"/></g></svg><dt>Varsity</dt><dd>Badan wol dan lengan kulit butuh perlakuan berbeda. Ikuti label, dan pilih cuci kering kalau ragu.</dd></div>
+    </dl>
+  </div>
+  <div class="tanya">
+    <h3>Yang sering ditanyakan</h3>
+    <div>
+      <details><summary>Untuk harian, pilih 24s atau 30s?</summary><p>24s sering jadi titik tengah: cukup tebal, masih nyaman seharian. Pilih 30s kalau Anda banyak di luar ruangan saat panas.</p></details>
+      <details><summary>Apakah jaket ini tahan hujan?</summary><p>Windbreaker dan parka berlapis menahan gerimis. Untuk hujan deras di atas motor, tetap pakai jas hujan. Denim dan varsity sebaiknya jangan sampai basah.</p></details>
+      <details><summary>Apa bedanya CVC dan TC?</summary><p>CVC lebih banyak katunnya. TC lebih banyak poliester, umumnya 65 banding 35. Campuran CVC bisa poliester atau viscose, tergantung pabrik, jadi cek labelnya.</p></details>
+      <details><summary>Puffer apa tidak terlalu panas di Indonesia?</summary><p>Untuk siang di kota, ya. Puffer baru terasa gunanya di dataran tinggi, saat berkemah, atau di perjalanan malam yang dingin.</p></details>
+      <details><summary>Bambu itu katun atau bukan?</summary><p>Bukan. Seratnya berasal dari bambu yang diolah menjadi viscose. Kain kaosnya biasanya dicampur katun supaya lebih stabil.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <canvas class="cuaca" id="cuacaKini" aria-hidden="true"></canvas>
+  <h2>Datang dan coba langsung.</h2>
+  <!-- GANTI: isi data asli. Jadikan tautan setelah diisi, contoh:
+       <a href="https://wa.me/62812xxxxxxx">0812-xxxx-xxx</a>, <a href="https://instagram.com/namaakun">@namaakun</a> -->
+  <dl>
+    <div><dt>Toko</dt><dd>[alamat toko]</dd></div>
+    <div><dt>Jam buka</dt><dd>[hari dan jam]</dd></div>
+    <div><dt>WhatsApp</dt><dd>[nomor WhatsApp]</dd></div>
+    <div><dt>Instagram</dt><dd>[nama akun]</dd></div>
+    <div><dt>Pembayaran</dt><dd>[metode pembayaran]</dd></div>
+    <div><dt>Penukaran</dt><dd>[syarat tukar ukuran]</dd></div>
+  </dl>
+  <footer><span>© <span id="th">2026</span> Fanafa. Foto dari Unsplash.</span><button class="henti" id="henti" type="button">Hentikan gerak</button><a href="#film">Putar filmnya lagi</a></footer>
+  <div class="raksasa" aria-hidden="true">fanafa</div>
+</section>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id), html = document.documentElement;
+const seg = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+const out3 = k => 1 - (1 - k) ** 3, smooth = k => k * k * (3 - 2 * k);
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
+
+// layar [masuk dari, masuk sampai, keluar dari, keluar sampai]
+const WIN = { k0: [-1, -.5, .12, .42], k1: [1.25, 1.7, 2.15, 2.4], k2: [2.55, 2.95, 3.35, 3.65], k3: [4.55, 4.95, 5.45, 5.7], k4: [6.1, 6.6, 90, 99] };
+
+let W, H, hp;                                             // hp = tampilan ponsel (tegak)
+const CEL = $('celah'), FX = .551, FY = .78; let cw, ch;  // titik masuk: tengah celah ritsleting
+function layout() {
+  W = $('film').clientWidth; H = $('film').firstElementChild.clientHeight; hp = tall.matches;
+  ch = Math.max(H * 1.72, W * (hp ? 1.8 : 1.22)); cw = ch * 2 / 3; CEL.style.width = cw + 'px';
+  // pas-kan merek ke lebar layar
+  const each = Math.max(...['fan', 'afa'].map(x => { $('ukur').textContent = x; return $('ukur').offsetWidth; })) / 100;
+  $('film').style.setProperty('--mf', Math.min((W / 2 - Math.max(12, W * .018)) / each, H * .42) + 'px');
+  for (const n of document.querySelectorAll('.nama')) { const u = $('ukur'); u.style.fontVariationSettings = n.style.fontVariationSettings; u.textContent = n.textContent; n.style.setProperty('--nf', Math.min((W - 2 * Math.max(16, W * .025)) / u.offsetWidth * 100, H * (hp ? .2 : .52)) + 'px'); }
+  $('ukur').style.fontVariationSettings = '';
+  drops();
+}
+
+// adegan: jalan berkabut -> punggung jas hujan -> masuk lewat ritsleting -> kaos -> rak
+const show = (el, o) => { el.style.opacity = o; el.style.visibility = o > .001 ? 'visible' : 'hidden'; };
+function scene(s) {
+  const jam = calm.matches || html.classList.contains('jeda') ? 0 : performance.now() / 1000, gx1 = Math.sin(jam * .7) * 7, gy1 = Math.sin(jam * .9 + 1) * 5;   // kamera seperti dipegang tangan
+  const still = calm.matches, z = still ? 0 : 1;
+  const near = seg(s, .3, 1.3); show($('jalan'), 1 - smooth(seg(s, .98, 1.3))); $('jalan').style.transform = `scale(${Math.exp(Math.log(3.6) * near * near * z)})`;
+  show($('dekat'), s < .9 || s > 2.75 ? 0 : 1 - smooth(seg(s, 2.3, 2.7))); $('dekat').style.transform = `scale(${1 + z * (.22 * (1 - out3(seg(s, .95, 1.7))) + .5 * seg(s, 2.05, 2.7) ** 2)})`;
+  const dive = seg(s, 3.2, 4.25), k = still ? 1 : Math.exp(Math.log(19) * dive ** 1.7) * (1.12 - .12 * out3(seg(s, 2.3, 3))), cy = (hp ? .66 : .70) * H * (1 - dive) + .5 * H * dive, miring = hp ? 1 - dive : 0;   // layar tegak: ritsleting miring, supaya tulisan di kiri atas dan kanan bawah jatuh di kulit gelap
+  show(CEL, s < 2.2 ? 0 : 1 - smooth(still ? dive : seg(s, 4.08, 4.25))); CEL.style.transform = `translate(${W * (.5 - .1 * miring) - FX * cw + gx1}px,${cy - FY * ch + gy1}px) rotate(${miring * 16}deg) scale(${k})`;
+  const side = smooth(seg(s, 4.35, 4.95)), t = $('terang'); show(t, s > 2.2 && s < 6.6 ? 1 : 0);
+  t.style.clipPath = hp ? `inset(${side * 40}% 0 0 0)` : `inset(0 ${side * 48}% 0 0)`; t.firstElementChild.style.transform = (hp ? `translateY(${side * 20}%)` : `translateX(${-side * 24}%)`) + ` scale(${1 + z * .16 * (1 - out3(seg(s, 3.3, 4.6)))})`;
+  show($('kuning'), s > 4.2 && s < 6.6 ? 1 : 0);
+  const n = hp ? 5 : 9, pts = []; for (let i = 0; i < n; i++) { const y = still ? (s > 5.9 ? 100 : 0) : 100 * out3(seg(s, 5.5 + (i * 5 % n) * .045, 6.05 + (i * 5 % n) * .045)); pts.push(`${i / n * 100}% ${y}%`, `${(i + 1) / n * 100 + .05}% ${y}%`); }
+  $('rak').style.visibility = s > 5.45 ? 'visible' : 'hidden'; $('rak').style.zIndex = 1; $('rak').style.clipPath = `polygon(0 0,${pts.join(',')},100% 0)`;
+}
+
+// hujan: jalan sendiri, reda bersama film
+const rc = $('hujan'), rx = rc.getContext('2d'); let rain = [];
+function drops() {
+  const d = Math.min(devicePixelRatio || 1, 1.5); rc.width = W * d; rc.height = H * d; rx.setTransform(d, 0, 0, d, 0, 0);
+  rain = Array.from({ length: Math.min(260, W * H / 5200) }, () => { const z = Math.random() ** 2; return { x: Math.random() * W * 1.15, y: Math.random() * H, z, l: 14 + z * 58, v: .75 + z * 1.5 }; });
+}
+let wetLast = 0;
+function drawRain(amount, dt) {
+  if (!amount && !wetLast) return; wetLast = amount;
+  rx.clearRect(0, 0, W, H); if (!amount) return;
+  rx.lineCap = 'round';
+  for (const r of rain) {
+    r.y += r.v * dt; r.x -= r.v * dt * .09; if (r.y > H + r.l) { r.y = -r.l; r.x = Math.random() * W * 1.15; }
+    rx.globalAlpha = (.10 + r.z * .30) * amount; rx.lineWidth = .7 + r.z * 1.3; rx.strokeStyle = '#e6f1f6';
+    rx.beginPath(); rx.moveTo(r.x, r.y); rx.lineTo(r.x + r.l * .09, r.y - r.l); rx.stroke();
+  }
+}
+
+// ritsleting di tepi kanan: terbuka sejauh cerita berjalan
+const zc = $('ritsleting'), zx = zc.getContext('2d');
+function drawZip(p, color) {
+  const h = zc.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!h) return;
+  if (zc.height !== Math.round(h * d)) { zc.width = 28 * d; zc.height = Math.round(h * d); } zx.setTransform(d, 0, 0, d, 0, 0); zx.clearRect(0, 0, 28, h);
+  const y0 = 8 + p * (h - 44); zx.fillStyle = color;
+  for (let y = 2, i = 0; y < h - 2; y += 3.2, i++) { const o = smooth(seg(y0 - y, 0, 46)) * 7, L = i % 2; zx.fillRect(L ? 13 - o - 3 : 13 + o, y, 5, 1.9); }
+  zx.fillRect(9, y0 - 4, 10, 13); zx.fillRect(12, y0 + 11, 4, 15);
+}
+
+const say = Object.entries(WIN).map(([id, w]) => ({ el: $(id), w, lines: [...$(id).querySelectorAll('.baris>span')], rest: [...$(id).querySelectorAll('.label')] }));
+// galeri jaket: tiap jaket diam sebentar, lalu bergeser ke yang berikutnya
+const gal = $('jaket'), rel = $('rel'), lembar = [...rel.children], tanda = [...$('urut').children], N = lembar.length; let gx = 0, gOn = -1;
+const galStep = () => (gal.offsetHeight - H) / (N - 1);
+function gallery(dt) {
+  if (calm.matches) return;
+  const top = gal.offsetTop, y = scrollY - top; if (y < -H || y > gal.offsetHeight) return;
+  const p = Math.min(N - 1, Math.max(0, y / galStep())), i = Math.min(N - 2, Math.floor(p)), goal = i + smooth(seg(p - i, .22, .78));
+  gx += (goal - gx) * (1 - Math.exp(-dt / 90)); if (Math.abs(goal - gx) < .0005) gx = goal;
+  rel.style.transform = `translateX(${-gx * W}px)`;
+  lembar.forEach((l, n) => { const d = n - gx; if (Math.abs(d) < 1.2) { l.style.setProperty('--geserNama', d * -26 + 'vw'); l.style.setProperty('--geserJaket', d * 14 + 'vw'); } });
+  const on = Math.round(gx); if (on !== gOn) { gOn = on; for (const l of lembar.slice(on, on + 3)) l.querySelector('img').loading = 'eager'; tanda.forEach((a, n) => n === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); rel.parentElement.style.setProperty('--urut', getComputedStyle(lembar[on]).color); }
+}
+function toPanel(id, how) { const n = lembar.findIndex(l => l.id === id); if (n < 0 || calm.matches) return false; scrollTo({ top: gal.offsetTop + n * galStep(), behavior: how }); return true; }
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && toPanel(a.hash.slice(1), 'smooth')) { e.preventDefault(); history.replaceState(null, '', a.hash); } });
+rel.parentElement.addEventListener('scroll', e => { e.currentTarget.scrollLeft = 0; });      // fokus keyboard tidak boleh menggeser rel sendiri
+
+// panduan bahan, nomor benang, dan pemilih
+$('helaian').addEventListener('click', e => { const b = e.target.closest('.helai'); if (!b) return; for (const x of $('helaian').children) x.setAttribute('aria-pressed', x === b); for (const x of $('rinci').children) x.hidden = x.dataset.k !== b.dataset.k; });
+const GSM = { 20: ['190 sampai 200 gsm', 'Paling tebal. Cocok untuk potongan longgar yang ingin terlihat tegak.'], 24: ['175 sampai 185 gsm', 'Titik tengah untuk dipakai setiap hari.'], 30: ['140 sampai 150 gsm', 'Paling ringan. Enak untuk cuaca panas dan sebagai lapisan dalam jaket.'] };
+function benang(v) { $('gsm').innerHTML = `${GSM[v][0]}<b>${GSM[v][1]}</b>`; }
+$('nomor').addEventListener('change', e => benang(e.target.value)); benang('20');
+$('hari').addEventListener('change', e => [...$('hasil').children].forEach((x, n) => { x.hidden = n !== +e.target.value; }));
+
+const puff = $('puff'), heroText = $('k0').querySelector('p');
+let s = -1, last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(400, now - last); last = now;
+  const goal = scrollY / H; if (s < 0 || calm.matches) s = goal; else { s += (goal - s) * (1 - Math.exp(-dt / 120)); if (Math.abs(goal - s) < .0004) s = goal; }
+  const cl = html.classList; cl.toggle('lewat-hero', s > .4); const terang = hp ? 3.95 : 4.12; cl.toggle('cerah', s > terang); cl.toggle('menyelam', s > 2.6 && s <= terang); cl.toggle('isi', scrollY > $('tentang').offsetTop - 60);
+  gallery(dt);
+  if (s > 8) return;                                      // adegan pembuka sudah lewat
+  scene(s);
+  const open = smooth(seg(s, .02, .6)), m = $('merek');
+  m.children[0].style.transform = `translateX(${-open * 56}vw)`; m.children[1].style.transform = `translateX(${open * 56}vw)`; m.style.visibility = open < 1 ? 'visible' : 'hidden';
+  drawRain(calm.matches ? 0 : 1 - smooth(seg(s, 1.9, 2.5)), cl.contains('jeda') ? 0 : Math.min(50, dt));
+
+  for (const { el, w, lines, rest } of say) {
+    const on = s > w[0] && s < w[3]; el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+    lines.forEach((l, n) => { const g = (w[1] - w[0]) * .16 * n, a = out3(seg(s, w[0] + g, w[1] + g)), b = seg(s, w[2], w[3]); l.style.transform = `translateY(${((1 - a) - b * b) * 118}%)`; });
+    const o = seg(s, w[0] + .2, w[1] + .1) * (1 - seg(s, w[2], w[3])); rest.forEach(r => r.style.opacity = o);
+    if (el.id === 'k0') heroText.style.opacity = o;
+    if (el.id === 'k1') { const a = out3(seg(s, w[0], w[1] + .25)); puff.style.fontVariationSettings = `"wdth" ${60 + 90 * a}, "wght" ${200 + 700 * a}`; }
+  }
+  drawZip(seg(s, 0, 6.8), s > 3.95 ? '#14201f' : '#fff');
+}
+
+// kalender musim: Oktober-Maret hujan, April-September kemarau
+const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'], now = new Date(), dry = m => m > 2 && m < 9;
+$('tahun').innerHTML = BLN.map((b, m) => `<li class="${dry(m) ? 'k' : 'h'}"${m === now.getMonth() ? ' aria-current="date"' : ''}><abbr title="${b}, musim ${dry(m) ? 'kemarau' : 'hujan'}">${b.slice(0, 3)}</abbr></li>`).join('');
+$('kini').textContent = `Sekarang ${BLN[now.getMonth()]}, musim ${dry(now.getMonth()) ? 'kemarau. Pakai kaos.' : 'hujan. Pakai jaket.'}`;
+$('th').textContent = now.getFullYear();
+
+
+// yang tidak terlihat di layar pertama (foto adegan berikutnya, GSAP, gerak.js) menunggu font, supaya nama besar muncul lebih dulu
+let sudah = false;
+const susul = () => {
+  if (sudah) return; sudah = true;
+  for (const f of ['gsap/gsap.min', 'gsap/ScrollTrigger.min', 'gsap/SplitText.min', 'gerak']) document.head.append(Object.assign(document.createElement('script'), { src: `assets/${f}.js`, async: false }));
+  for (const i of document.querySelectorAll('img[data-src]')) { i.src = i.dataset.src; i.removeAttribute('data-src'); }
+};
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(susul); addEventListener('scroll', susul, { once: true, passive: true });
+layout(); addEventListener('resize', layout); if (location.hash) document.fonts.ready.then(() => toPanel(location.hash.slice(1), 'instant')); document.fonts.load('900 1em Anybody').catch(() => {}).then(() => { layout(); html.classList.add('siap'); });
+requestAnimationFrame(frame);
+window.fanafa = { get gx() { return gx; } };               // posisi galeri, dibaca gerak.js
+</script>
+</body>
+</html>
